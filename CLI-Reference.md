@@ -43,6 +43,7 @@ ctos completions <SHELL>         # bash|zsh|fish|powershell|elvish
 | `--include-lang` / `--exclude-lang <L1,...>` | whitelist / blacklist by language |
 | `--max-file-size <MB>` | skip larger traversed files (explicit paths exempt) |
 | `--no-ignore` | do not honor `.gitignore` |
+| `--count-tokenizers` | count vendored tokenizer artifacts (`tokenizer.json`, `tiktoken.model`); skipped by default (model artifacts, not project content; explicit paths always counted; `-v` reports how many were skipped) |
 
 Precedence: `exclude` wins over `include`; a non-empty include list acts as a
 whitelist. VCS directories (`.git`, `.svn`, `.hg`) are always skipped — they

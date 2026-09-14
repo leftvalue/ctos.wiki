@@ -105,8 +105,22 @@ ctos completions fish > ~/.config/fish/completions/ctos.fish
 complete subcommands, flags and enum values. Regenerate after upgrading ctos if
 its options changed.
 
+## Self-update
+
+A binary installed from a release can update itself in place:
+
+```bash
+ctos update --check   # report only
+ctos update           # download, verify sha256, replace the running binary
+ctos update --yes     # skip the prompt (piped stdin skips it too)
+```
+
+Docker installs are refused (`docker pull ghcr.io/leftvalue/ctos:latest`
+instead); cargo-installed binaries warn but still update. Rate-limited by the
+GitHub API (60/h per IP unauthenticated)? Wait and retry.
+
 ---
 
 ## 中文摘要
 
-安装方式四选一：① Releases 页下载对应平台的静态二进制（Linux x86_64/aarch64、macOS Apple Silicon/Intel、Windows x86_64；macOS 首次运行需 `xattr` 解除隔离）；② `cargo install --git`；③ Docker 镜像 `ghcr.io/leftvalue/ctos`（无 shell，ctos 即入口，项目挂到 `/work`）；④ 装好后运行 `ctos completions bash/zsh/fish` 生成 Tab 补全脚本。不确定架构就跑 `uname -m`，并记得把 URL 里的版本号换成最新 tag。
+安装方式四选一：① Releases 页下载对应平台的静态二进制（Linux x86_64/aarch64、macOS Apple Silicon/Intel、Windows x86_64；macOS 首次运行需 `xattr` 解除隔离）；② `cargo install --git`；③ Docker 镜像 `ghcr.io/leftvalue/ctos`（无 shell，ctos 即入口，项目挂到 `/work`）；④ 装好后运行 `ctos completions bash/zsh/fish` 生成 Tab 补全脚本。不确定架构就跑 `uname -m`，并记得把 URL 里的版本号换成最新 tag。二进制安装后可用 `ctos update` 自更新（`--check` 只报告；下载前校验 sha256；Docker 拒绝、cargo 安装警告放行）。

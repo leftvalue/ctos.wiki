@@ -7,6 +7,7 @@ ctos check <PATHS> [OPTIONS]     # budget gate for CI
 ctos models [--models-config P] [--format F]
 ctos calibrate -m <MODEL> <PATH> [--models-config P]
 ctos completions <SHELL>         # bash|zsh|fish|powershell|elvish
+ctos update [--check] [-y]       # self-update from GitHub Releases
 ```
 
 `PATHS` accepts multiple files/directories; `-` reads from stdin (use
@@ -98,4 +99,4 @@ ctos -a .                               # every registered model
 
 ## 中文摘要
 
-ctos 有五个子命令：默认 `count`（可省略）、`check`（CI 门禁）、`models`（列出注册表）、`calibrate`（校准）、`completions`（生成补全）。退出码契约：0 成功、1 门禁失败/存在 INVALID skill、2 运行错误。常用参数：`-m` 指定模型（可重复，`-m all` 全部，默认 qwen3）、`-a` 全模型容错、`--format table|json|md|csv`、`--by-file` 逐文件树、过滤族（`--exclude-dir/--include-ext/--exclude-ext/--include-lang/--exclude-lang/--max-file-size`）、`--estimate`+`--sample-budget` 快速预估、`--baseline` 增长对比。`.gitignore` 默认被尊重，`.git/.svn/.hg` 永远跳过；`-` 读 stdin（`--stdin-name` 指定语言）。
+ctos 有六个子命令：默认 `count`（可省略）、`check`（CI 门禁）、`models`（列出注册表）、`calibrate`（校准）、`completions`（生成补全）、`update`（自更新，`--check` 只报告、`-y` 跳过确认）。退出码契约：0 成功、1 门禁失败/存在 INVALID skill、2 运行错误。常用参数：`-m` 指定模型（可重复，`-m all` 全部，默认 qwen3）、`-a` 全模型容错、`--format table|json|md|csv`、`--by-file` 逐文件树、过滤族（`--exclude-dir/--include-ext/--exclude-ext/--include-lang/--exclude-lang/--max-file-size`）、`--estimate`+`--sample-budget` 快速预估、`--baseline` 增长对比。`.gitignore` 默认被尊重，`.git/.svn/.hg` 永远跳过，`tokenizer.json`/`tiktoken.model` 工件默认跳过（`--count-tokenizers` 恢复）；`-` 读 stdin（`--stdin-name` 指定语言）。
